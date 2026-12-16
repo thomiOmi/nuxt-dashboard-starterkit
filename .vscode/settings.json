@@ -2,9 +2,19 @@
   "files.associations": {
     "*.css": "tailwindcss"
   },
+  "prettier.enable": false,
   "editor.quickSuggestions": {
     "strings": "on"
   },
+  "editor.formatOnSave": false,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "eslint.validate": [
+    "javascript",
+    "typescript",
+    "vue"
+  ],
   "tailwindCSS.classAttributes": ["class", "ui"],
   "tailwindCSS.classFunctions": ["defineAppConfig"]
 }

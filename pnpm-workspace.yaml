@@ -7,3 +7,6 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - '@nuxt/ui'
+
+overrides:
+  '@nuxt/devtools': ^4.0.0

@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    "nuxtr.nuxtr-vscode",
+    "bradlc.vscode-tailwindcss",
+    "dbaeumer.vscode-eslint"
+  ]
+}
