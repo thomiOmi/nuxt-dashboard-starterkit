@@ -80,6 +80,14 @@ const layerRules = layers.map(({ dir, name }) => {
 export default withNuxt(
   ...layerRules,
   {
+    name: 'project/tests-cross-layer-imports',
+    files: ['tests/**/*.{ts,js}', 'layers/*/tests/**/*.{ts,js}'],
+    rules: {
+      'no-restricted-imports': 'off',
+      'no-restricted-syntax': 'off'
+    }
+  },
+  {
     name: 'project/vue-rules',
     rules: {
       'vue/no-multiple-template-root': 'off',

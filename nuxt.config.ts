@@ -30,6 +30,15 @@ export default defineNuxtConfig({
 
   compatibilityDate: '2026-06-30',
 
+  typescript: {
+    tsConfig: {
+      include: ['../tests/**/*', '../layers/*/tests/**/*']
+    },
+    nodeTsConfig: {
+      include: ['../vitest.config.ts']
+    }
+  },
+
   eslint: {
     config: {
       stylistic: {
