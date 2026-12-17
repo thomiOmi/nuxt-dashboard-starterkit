@@ -57,6 +57,6 @@ const members = [{
   avatar: { src: 'https://ipx.nuxt.com/f_auto,s_192x192/gh_avatar/atinux' }
 }]
 
-export default defineEventHandler(async () => {
+export default defineEventHandler(() => {
   return members
 })

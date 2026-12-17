@@ -9,12 +9,12 @@ updates:
     cooldown:
       default-days: 5
     groups:
-      npm:
-        patterns:
-          - "*"
-        update-types:
-          - "minor"
-          - "patch"
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "typescript"
+        versions: ["7.x"]
+
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:

@@ -45,6 +45,7 @@ const baseStats = [{
   maxVariation: 15
 }]
 
+// eslint-disable-next-line @typescript-eslint/require-await -- useAsyncData requires a Promise-returning handler
 const { data: stats } = await useAsyncData<Stat[]>('stats', async () => {
   return baseStats.map((stat) => {
     const value = randomInt(stat.minValue, stat.maxValue)

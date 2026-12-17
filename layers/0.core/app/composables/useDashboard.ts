@@ -6,10 +6,10 @@ const _useDashboard = () => {
   const isNotificationsSlideoverOpen = ref(false)
 
   defineShortcuts({
-    'g-h': () => router.push('/'),
-    'g-i': () => router.push('/inbox'),
-    'g-c': () => router.push('/customers'),
-    'g-s': () => router.push('/settings'),
+    'g-h': () => { void router.push('/') },
+    'g-i': () => { void router.push('/inbox') },
+    'g-c': () => { void router.push('/customers') },
+    'g-s': () => { void router.push('/settings') },
     'n': () => isNotificationsSlideoverOpen.value = !isNotificationsSlideoverOpen.value
   })
 
