@@ -35,6 +35,10 @@ export default defineNuxtConfig({
       stylistic: {
         commaDangle: 'never',
         braceStyle: '1tbs'
+      },
+      formatters: true,
+      typescript: {
+        tsconfigPath: './tsconfig.json'
       }
     }
   }
