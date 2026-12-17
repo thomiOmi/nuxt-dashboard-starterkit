@@ -14,6 +14,8 @@ updates:
     ignore:
       - dependency-name: "typescript"
         versions: ["7.x"]
+      - dependency-name: "@tanstack/table-core"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
