@@ -7,7 +7,9 @@ useHead({
   meta: [
     { charset: 'utf-8' },
     { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-    { key: 'theme-color', name: 'theme-color', content: color }
+    { key: 'theme-color', name: 'theme-color', content: color },
+    // `twitterCard` is deprecated in Unhead's `useSeoMeta` types, so the tag is declared directly
+    { name: 'twitter:card', content: 'summary_large_image' }
   ],
   link: [
     { rel: 'icon', href: '/favicon.ico' }
@@ -25,8 +27,7 @@ useSeoMeta({
   description,
   ogTitle: title,
   ogDescription: description,
-  ogImage: 'https://ui.nuxt.com/assets/templates/nuxt/dashboard-light.png',
-  twitterCard: 'summary_large_image'
+  ogImage: 'https://ui.nuxt.com/assets/templates/nuxt/dashboard-light.png'
 })
 </script>
 
