@@ -10,3 +10,6 @@ minimumReleaseAgeExclude:
 
 overrides:
   '@nuxt/devtools': ^4.0.0
+  'minimatch@<11.0.10': 11.0.10
+  'tar@<8.0.2': 8.0.2
+  'tinypool@<2.1.2': 2.1.2
