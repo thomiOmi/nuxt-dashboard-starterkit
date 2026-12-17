@@ -183,6 +183,6 @@ const customers: User[] = [{
   location: 'London, UK'
 }]
 
-export default defineEventHandler(async () => {
+export default defineEventHandler(() => {
   return customers
 })

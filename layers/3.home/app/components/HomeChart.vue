@@ -12,7 +12,8 @@ type DataRecord = {
   amount: number
 }
 
-const formatNumber = new Intl.NumberFormat('en', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format
+const numberFormat = new Intl.NumberFormat('en', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
+const formatNumber = (value: number) => numberFormat.format(value)
 
 const formatDate = (date: Date): string => {
   return ({
@@ -22,6 +23,7 @@ const formatDate = (date: Date): string => {
   })[props.period]
 }
 
+// eslint-disable-next-line @typescript-eslint/require-await -- useAsyncData requires a Promise-returning handler
 const { data } = await useAsyncData<DataRecord[]>('chart', async () => {
   const dates = ({
     daily: eachDayOfInterval,

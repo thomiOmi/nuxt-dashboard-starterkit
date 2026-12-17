@@ -27,8 +27,8 @@ const toCalendarDate = (date: Date) => {
 
 const calendarRange = computed({
   get: () => ({
-    start: selected.value.start ? toCalendarDate(selected.value.start) : undefined,
-    end: selected.value.end ? toCalendarDate(selected.value.end) : undefined
+    start: toCalendarDate(selected.value.start),
+    end: toCalendarDate(selected.value.end)
   }),
   set: (newValue: { start: CalendarDate | null, end: CalendarDate | null }) => {
     selected.value = {
@@ -39,8 +39,6 @@ const calendarRange = computed({
 })
 
 const isRangeSelected = (range: { days?: number, months?: number, years?: number }) => {
-  if (!selected.value.start || !selected.value.end) return false
-
   const currentDate = today(getLocalTimeZone())
   let startDate = currentDate.copy()
 

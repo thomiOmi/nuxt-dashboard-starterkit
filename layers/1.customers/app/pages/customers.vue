@@ -2,7 +2,7 @@
 import type { TableColumn } from '@nuxt/ui'
 import { upperFirst } from 'scule'
 import { getPaginationRowModel } from '@tanstack/table-core'
-import type { Row } from '@tanstack/table-core'
+import type { Row, Table } from '@tanstack/table-core'
 import type { User } from '#layers/core/app/types'
 
 const UAvatar = resolveComponent('UAvatar')
@@ -12,7 +12,7 @@ const UDropdownMenu = resolveComponent('UDropdownMenu')
 const UCheckbox = resolveComponent('UCheckbox')
 
 const toast = useToast()
-const table = useTemplateRef('table')
+const table = useTemplateRef<{ tableApi: Table<User> }>('table')
 
 const columnFilters = ref([{
   id: 'email',
@@ -35,7 +35,7 @@ function getRowItems(row: Row<User>) {
       label: 'Copy customer ID',
       icon: 'i-lucide-copy',
       onSelect() {
-        navigator.clipboard.writeText(row.original.id.toString())
+        void navigator.clipboard.writeText(row.original.id.toString())
         toast.add({
           title: 'Copied to clipboard',
           description: 'Customer ID copied to clipboard'
@@ -78,14 +78,13 @@ const columns: TableColumn<User>[] = [
         'modelValue': table.getIsSomePageRowsSelected()
           ? 'indeterminate'
           : table.getIsAllPageRowsSelected(),
-        'onUpdate:modelValue': (value: boolean | 'indeterminate') =>
-          table.toggleAllPageRowsSelected(!!value),
+        'onUpdate:modelValue': (value: boolean | 'indeterminate') => { table.toggleAllPageRowsSelected(!!value) },
         'ariaLabel': 'Select all'
       }),
     cell: ({ row }) =>
       h(UCheckbox, {
         'modelValue': row.getIsSelected(),
-        'onUpdate:modelValue': (value: boolean | 'indeterminate') => row.toggleSelected(!!value),
+        'onUpdate:modelValue': (value: boolean | 'indeterminate') => { row.toggleSelected(!!value) },
         'ariaLabel': 'Select row'
       })
   },
@@ -124,7 +123,7 @@ const columns: TableColumn<User>[] = [
             : 'i-lucide-arrow-down-wide-narrow'
           : 'i-lucide-arrow-up-down',
         class: '-mx-2.5',
-        onClick: () => column.toggleSorting(column.getIsSorted() === 'asc')
+        onClick: () => { column.toggleSorting(column.getIsSorted() === 'asc') }
       })
     }
   },
@@ -179,7 +178,7 @@ const columns: TableColumn<User>[] = [
 const statusFilter = ref('all')
 
 watch(() => statusFilter.value, (newVal) => {
-  if (!table?.value?.tableApi) return
+  if (!table.value?.tableApi) return
 
   const statusColumn = table.value.tableApi.getColumn('status')
   if (!statusColumn) return
@@ -193,10 +192,10 @@ watch(() => statusFilter.value, (newVal) => {
 
 const email = computed({
   get: (): string => {
-    return (table.value?.tableApi?.getColumn('email')?.getFilterValue() as string) || ''
+    return (table.value?.tableApi.getColumn('email')?.getFilterValue() as string) || ''
   },
   set: (value: string) => {
-    table.value?.tableApi?.getColumn('email')?.setFilterValue(value || undefined)
+    table.value?.tableApi.getColumn('email')?.setFilterValue(value || undefined)
   }
 })
 

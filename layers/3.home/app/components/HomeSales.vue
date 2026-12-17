@@ -18,6 +18,7 @@ const sampleEmails = [
   'ethan.harris@example.com'
 ]
 
+// eslint-disable-next-line @typescript-eslint/require-await -- useAsyncData requires a Promise-returning handler
 const { data } = await useAsyncData('sales', async () => {
   const sales: Sale[] = []
   const currentDate = new Date()
@@ -45,7 +46,7 @@ const columns: TableColumn<Sale>[] = [
   {
     accessorKey: 'id',
     header: 'ID',
-    cell: ({ row }) => `#${row.getValue('id')}`
+    cell: ({ row }) => `#${String(row.getValue('id'))}`
   },
   {
     accessorKey: 'date',
@@ -64,15 +65,14 @@ const columns: TableColumn<Sale>[] = [
     accessorKey: 'status',
     header: 'Status',
     cell: ({ row }) => {
+      const status = row.getValue<Sale['status']>('status')
       const color = {
         paid: 'success' as const,
         failed: 'error' as const,
         refunded: 'neutral' as const
-      }[row.getValue('status') as string]
+      }[status]
 
-      return h(UBadge, { class: 'capitalize', variant: 'subtle', color }, () =>
-        row.getValue('status')
-      )
+      return h(UBadge, { class: 'capitalize', variant: 'subtle', color }, () => status)
     }
   },
   {

@@ -37,7 +37,7 @@ const sections = [{
   }]
 }]
 
-async function onChange() {
+function onChange() {
   // Do something with data
   console.log(state)
 }

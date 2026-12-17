@@ -252,6 +252,6 @@ const notifications = [{
   date: sub(new Date(), { days: 22 }).toISOString()
 }]
 
-export default defineEventHandler(async () => {
+export default defineEventHandler(() => {
   return notifications
 })

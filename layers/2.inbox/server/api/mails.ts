@@ -687,6 +687,6 @@ Emergency: (555) 987-6544`,
   date: sub(new Date(), { months: 2 }).toISOString()
 }]
 
-export default defineEventHandler(async () => {
+export default defineEventHandler(() => {
   return mails
 })
